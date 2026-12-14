@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --studio-bg: #F5F4F0;
+    --studio-surface: #FDFCFA;
+    --studio-border: #E2DFD7;
+    --studio-text: #1F2421;
+    --studio-muted: #5F6662;
+    --studio-accent: #1E6B6B;
+    --studio-accent-tint: #E6F2F2;
+  }
+
+  .dark {
+    --studio-bg: #141818;
+    --studio-surface: #1C2222;
+    --studio-border: #2C3535;
+    --studio-text: #E8ECEB;
+    --studio-muted: #94A09F;
+    --studio-accent: #4CA6A6;
+    --studio-accent-tint: #1E3030;
+  }
+
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--studio-border) transparent;
+  }
+
+  body {
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  /* Custom subtle scrollbars for desktop & Windows Edge/Chrome */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--studio-border);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--studio-muted);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #1F2421 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-page-break:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
